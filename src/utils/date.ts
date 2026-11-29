@@ -24,12 +24,16 @@ export function getWeekDates(monday: Date): Date[] {
 
 export function toIsoDate(date: Date | string): string {
   const d = date instanceof Date ? date : new Date(date);
-  return d.toISOString().split("T")[0] as string;
+  if (isNaN(d.getTime())) return "";
+  const offset = d.getTimezoneOffset() * 60000;
+  return new Date(d.getTime() - offset).toISOString().split("T")[0] as string;
 }
 
 export function toIsoDateTime(date: Date | string): string {
   const d = date instanceof Date ? date : new Date(date);
-  return d.toISOString().slice(0, 16);
+  if (isNaN(d.getTime())) return "";
+  const offset = d.getTimezoneOffset() * 60000;
+  return new Date(d.getTime() - offset).toISOString().slice(0, 16);
 }
 
 export const formatDate = (dateStr: string): string => {
