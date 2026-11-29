@@ -22,14 +22,43 @@ export function getWeekDates(monday: Date): Date[] {
   });
 }
 
-export function toIsoDate(date: Date | string): string {
+const MADAGASCAR_TZ = "Indian/Antananarivo";
+
+export function toIsoDate(date: Date | string = new Date()): string {
   const d = date instanceof Date ? date : new Date(date);
-  return d.toISOString().split("T")[0] as string;
+  if (isNaN(d.getTime())) return "";
+  const formatter = new Intl.DateTimeFormat("en-CA", {
+    timeZone: MADAGASCAR_TZ,
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  });
+  const parts = formatter.formatToParts(d);
+  const values: Record<string, string> = {};
+  for (const part of parts) {
+    values[part.type] = part.value;
+  }
+  return `${values.year}-${values.month}-${values.day}`;
 }
 
-export function toIsoDateTime(date: Date | string): string {
+export function toIsoDateTime(date: Date | string = new Date()): string {
   const d = date instanceof Date ? date : new Date(date);
-  return d.toISOString().slice(0, 16);
+  if (isNaN(d.getTime())) return "";
+  const formatter = new Intl.DateTimeFormat("en-CA", {
+    timeZone: MADAGASCAR_TZ,
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+    hourCycle: "h23",
+  });
+  const parts = formatter.formatToParts(d);
+  const values: Record<string, string> = {};
+  for (const part of parts) {
+    values[part.type] = part.value;
+  }
+  return `${values.year}-${values.month}-${values.day}T${values.hour}:${values.minute}`;
 }
 
 export const formatDate = (dateStr: string): string => {

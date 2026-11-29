@@ -19,6 +19,7 @@ import { inventoryService } from "../services/inventory.service";
 import type { InventoryRow } from "../types/inventory.type";
 import type { Item } from "@/features/items/types/item.type";
 import Pagination from "@/components/ui/Pagination/pagination";
+import { toIsoDateTime } from "@/utils/date";
 
 interface Props {
   onSuccess: (message: string) => void;
@@ -55,12 +56,9 @@ export function InventorySheet({ onSuccess, onError }: Props) {
   const [submitted, setSubmitted] = useState(false);
 
   // Format for datetime-local is YYYY-MM-DDThh:mm
-  const [inventoryDate, setInventoryDate] = useState(() => {
-    const now = new Date();
-    // Adjust to local time format YYYY-MM-DDThh:mm
-    now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
-    return now.toISOString().slice(0, 16);
-  });
+  const [inventoryDate, setInventoryDate] = useState(() =>
+    toIsoDateTime(new Date()),
+  );
 
   const [debouncedSearch, setDebouncedSearch] = useState(filters.search);
 
@@ -154,9 +152,7 @@ export function InventorySheet({ onSuccess, onError }: Props) {
             setSubmitted(false);
             setDrafts({});
             setActiveTab("all");
-            const now = new Date();
-            now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
-            setInventoryDate(now.toISOString().slice(0, 16));
+            setInventoryDate(toIsoDateTime(new Date()));
           }}
         >
           Faire un nouvel inventaire
